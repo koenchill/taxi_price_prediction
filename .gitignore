@@ -1,0 +1,14 @@
+.env
+__pycache__/
+**/__pycache__/
+*.pyc
+.streamlit/secrets.toml
+node_modules/
+frontend/dist/
+frontend/.vite/
+.vite/
+.DS_Store
+Thumbs.db
+*.log
+.venv/
+venv/
