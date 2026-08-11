@@ -9,19 +9,25 @@ End-to-end taxi fare prediction app: pick Point A and Point B, resolve the drivi
 - **Route geometry** from Google Directions drawn on a Leaflet map
 - **FastAPI backend** for places, routing, and prediction
 - **Groq (`openai/gpt-oss-120b`)** uses **Serper** as a `web_search` tool to map weather, traffic, and fare rates into model features
-- Trained **sklearn + XGBoost** model shipped as `taxi_price_model.pkl`
+- Trained **sklearn + XGBoost** model shipped under `backend/artifacts/`
 
-## Project structure
+## Folder structure (golden path)
 
-```
-api/                  # FastAPI app
-frontend/             # React + Vite UI
-services/             # Google Maps, Serper, Groq, feature helpers
-train_and_save_model.py
-taxi_price_model.pkl  # Full preprocessing + model pipeline
-app.py                # Optional Streamlit UI (legacy)
-requirements.txt
-.env.example
+```text
+.
+├── backend/                 # Python API + domain services
+│   ├── app/
+│   │   ├── main.py          # FastAPI entrypoint
+│   │   ├── core/            # config, shared helpers
+│   │   └── services/        # Google, Serper, Groq integrations
+│   └── artifacts/           # trained model pickles
+├── frontend/                # React + Vite client
+├── notebooks/               # exploration / training notebooks
+├── scripts/                 # train + local run helpers
+├── legacy/                  # optional Streamlit UI
+├── requirements.txt
+├── .env.example
+└── README.md
 ```
 
 ## Prerequisites
@@ -38,7 +44,7 @@ requirements.txt
 
 ### 1. Environment variables
 
-Copy `.env.example` to `.env` and fill in:
+Copy `.env.example` to `.env` at the **repo root** and fill in:
 
 ```env
 GOOGLE_MAPS_API_KEY=your_key
@@ -50,12 +56,14 @@ Do not commit `.env`.
 
 ### 2. Python backend
 
+From the repo root:
+
 ```bash
 pip install -r requirements.txt
-python -m uvicorn api.main:app --reload --host 127.0.0.1 --port 8000
+python -m uvicorn backend.app.main:app --reload --host 127.0.0.1 --port 8000
 ```
 
-On Windows you can also run:
+Or on Windows:
 
 ```bat
 start-api.bat
@@ -104,11 +112,19 @@ Distance/duration come from Google Directions. Categorical fields and fare rates
 
 ## Retrain the model
 
+From the repo root:
+
 ```bash
-python train_and_save_model.py
+python scripts/train_model.py
 ```
 
-This downloads the Kaggle taxi dataset, tunes XGBoost, and overwrites `taxi_price_model.pkl`.
+This downloads the Kaggle taxi dataset, tunes XGBoost, and overwrites `backend/artifacts/taxi_price_model.pkl`.
+
+## Optional Streamlit UI
+
+```bash
+streamlit run legacy/streamlit_app.py
+```
 
 ## Branches
 

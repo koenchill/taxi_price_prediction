@@ -6,7 +6,7 @@ from typing import Any
 
 import requests
 
-from services.config import require_env
+from backend.app.core.config import require_env
 
 SERPER_URL = "https://google.serper.dev/search"
 

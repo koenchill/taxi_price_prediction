@@ -9,9 +9,9 @@ from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 
-from services.config import MODEL_PATH, build_model_frame, load_env, require_env
-from services.google_maps import autocomplete_places, get_driving_route, place_details
-from services.groq_mapper import map_trip_to_model_features
+from backend.app.core.config import MODEL_PATH, build_model_frame, load_env, require_env
+from backend.app.services.google_maps import autocomplete_places, get_driving_route, place_details
+from backend.app.services.groq_mapper import map_trip_to_model_features
 
 load_env(override=True)
 
@@ -34,7 +34,7 @@ def get_model():
         if not MODEL_PATH.exists():
             raise HTTPException(
                 status_code=500,
-                detail=f"Model missing at {MODEL_PATH.name}. Run train_and_save_model.py first.",
+                detail=f"Model missing at {MODEL_PATH.name}. Run scripts/train_model.py first.",
             )
         with open(MODEL_PATH, "rb") as f:
             _model = pickle.load(f)

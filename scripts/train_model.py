@@ -18,7 +18,8 @@ from sklearn.preprocessing import OneHotEncoder, RobustScaler
 from xgboost import XGBRegressor
 
 RANDOM_STATE = 42
-MODEL_PATH = Path(__file__).resolve().parent / "taxi_price_model.pkl"
+ROOT = Path(__file__).resolve().parents[1]
+MODEL_PATH = ROOT / "backend" / "artifacts" / "taxi_price_model.pkl"
 
 
 def snake(name: str) -> str:
@@ -193,7 +194,8 @@ def main():
         f"Test MAE=${metrics['mae']:.2f} | RMSE=${metrics['rmse']:.2f} | R2={metrics['r2']:.4f}"
     )
 
-    # Full preprocessing + model pipeline so Streamlit can pass raw feature inputs.
+    MODEL_PATH.parent.mkdir(parents=True, exist_ok=True)
+    # Full preprocessing + model pipeline so Streamlit/API can pass raw feature inputs.
     with open(MODEL_PATH, "wb") as f:
         pickle.dump(pipeline, f)
     print(f"Saved pickle model to {MODEL_PATH}")

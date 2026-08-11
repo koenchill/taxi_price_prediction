@@ -9,7 +9,7 @@ import folium
 import streamlit.components.v1 as components
 from streamlit.components.v1 import html as st_html
 
-from services.config import require_env
+from backend.app.core.config import require_env
 
 
 def _decode_polyline(polyline: str) -> list[tuple[float, float]]:

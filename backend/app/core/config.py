@@ -8,8 +8,11 @@ from pathlib import Path
 import pandas as pd
 from dotenv import load_dotenv
 
-ROOT = Path(__file__).resolve().parent.parent
+# backend/app/core/config.py -> repo root is parents[3]
+ROOT = Path(__file__).resolve().parents[3]
 ENV_PATH = ROOT / ".env"
+ARTIFACTS_DIR = ROOT / "backend" / "artifacts"
+MODEL_PATH = ARTIFACTS_DIR / "taxi_price_model.pkl"
 
 
 def load_env(override: bool = True) -> None:
@@ -18,8 +21,6 @@ def load_env(override: bool = True) -> None:
 
 
 load_env(override=True)
-
-MODEL_PATH = ROOT / "taxi_price_model.pkl"
 
 FEATURE_ORDER = [
     "Trip_Distance_km",

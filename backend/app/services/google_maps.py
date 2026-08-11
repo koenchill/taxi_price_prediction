@@ -6,7 +6,7 @@ from typing import Any
 
 import requests
 
-from services.config import require_env
+from backend.app.core.config import require_env
 
 AUTOCOMPLETE_URL = "https://maps.googleapis.com/maps/api/place/autocomplete/json"
 DETAILS_URL = "https://maps.googleapis.com/maps/api/place/details/json"

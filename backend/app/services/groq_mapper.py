@@ -10,14 +10,14 @@ from zoneinfo import ZoneInfo
 
 from groq import Groq
 
-from services.config import (
+from backend.app.core.config import (
     ALLOWED_DAY_OF_WEEK,
     ALLOWED_TIME_OF_DAY,
     ALLOWED_TRAFFIC,
     ALLOWED_WEATHER,
     require_env,
 )
-from services.serper_client import web_search
+from backend.app.services.serper_client import web_search
 
 GROQ_MODEL = "openai/gpt-oss-120b"
 

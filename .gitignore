@@ -12,3 +12,8 @@ Thumbs.db
 *.log
 .venv/
 venv/
+data/raw/
+data/interim/
+*.egg-info/
+.pytest_cache/
+.mypy_cache/

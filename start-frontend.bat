@@ -1,3 +1,2 @@
 @echo off
-cd /d %~dp0frontend
-npm run dev
+call "%~dp0scripts\start_frontend.bat"

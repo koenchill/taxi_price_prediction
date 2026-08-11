@@ -14,15 +14,15 @@ load_dotenv(dotenv_path=Path(__file__).resolve().parent / ".env", override=True)
 
 import streamlit as st
 
-from services.config import MODEL_PATH, build_model_frame, load_env, require_env
-from services.google_maps import (
+from backend.app.core.config import MODEL_PATH, build_model_frame, load_env, require_env
+from backend.app.services.google_maps import (
     autocomplete_places,
     diagnose_google_apis,
     get_driving_route,
     place_details,
 )
-from services.groq_mapper import map_trip_to_model_features
-from services.map_view import render_map
+from backend.app.services.groq_mapper import map_trip_to_model_features
+from backend.app.services.map_view import render_map
 
 st.set_page_config(
     page_title="Taxi Fare",
@@ -196,7 +196,7 @@ def estimate_fare() -> dict[str, Any]:
     model = load_model()
     if model is None:
         raise RuntimeError(
-            f"Model file missing at {MODEL_PATH.name}. Run train_and_save_model.py first."
+            f"Model file missing at {MODEL_PATH.name}. Run scripts/train_model.py first."
         )
     prediction = float(model.predict(model_frame)[0])
     return {
